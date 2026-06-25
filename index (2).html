@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React Tutorial - Yousef Eldbah</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1c2333;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --text: #e6edf3;
+    --text2: #8b949e;
+    --border: #30363d;
+    --card: #161b22;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #1a1f3c 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 50px 20px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(88,166,255,0.12) 0%, transparent 70%);
+    top: -100px; left: 50%; transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(88,166,255,0.15);
+    border: 1px solid rgba(88,166,255,0.3);
+    color: var(--accent);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 800;
+    background: linear-gradient(135deg, #58a6ff, #d2a8ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+  .hero p { color: var(--text2); font-size: clamp(14px,2.5vw,18px); margin-bottom: 20px; }
+  .author-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: 14px;
+  }
+  .author-avatar {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #58a6ff, #d2a8ff);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; color: #0d1117;
+    flex-shrink: 0;
+  }
+  .author-name { font-weight: 700; color: var(--text); }
+  .author-title { color: var(--text2); font-size: 12px; }
+  .author-linkedin { color: var(--accent); font-size: 12px; }
+
+  /* NAV */
+  .nav-bar {
+    background: rgba(13,17,23,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    position: sticky; top: 0; z-index: 100;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .nav-bar ul {
+    list-style: none;
+    display: inline-flex;
+    gap: 0;
+    padding: 0;
+  }
+  .nav-bar li a {
+    display: block;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text2);
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .nav-bar li a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* MAIN */
+  .main { max-width: 900px; margin: 0 auto; padding: 30px 16px 60px; }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 50px;
+    scroll-margin-top: 60px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    background: linear-gradient(135deg, #58a6ff, #d2a8ff);
+    color: #0d1117;
+    font-weight: 800;
+    font-size: 13px;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: clamp(20px,4vw,26px); font-weight: 700; }
+  .section-sub { color: var(--text2); font-size: 13px; margin-top: 2px; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--accent); }
+  .card p, .card li { color: var(--text2); font-size: 14px; line-height: 1.8; }
+  .card ul { padding-right: 20px; }
+
+  /* CODE */
+  pre {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    overflow-x: auto;
+    margin: 12px 0;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    direction: ltr;
+    text-align: left;
+  }
+  .k { color: #ff7b72; } /* keyword */
+  .s { color: #a5d6ff; } /* string */
+  .c { color: #8b949e; } /* comment */
+  .f { color: #d2a8ff; } /* function */
+  .t { color: #79c0ff; } /* tag */
+  .v { color: #ffa657; } /* var/prop */
+  .n { color: #e6edf3; } /* normal */
+  .m { color: #3fb950; } /* method/special */
+
+  /* INTERVIEW */
+  .interview-box {
+    background: linear-gradient(135deg, rgba(63,185,80,0.08), rgba(63,185,80,0.02));
+    border: 1px solid rgba(63,185,80,0.3);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .interview-box h4 {
+    color: var(--accent2);
+    font-size: 14px;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .interview-q {
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .interview-q .q { color: var(--accent5); font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .interview-q .a { color: var(--text2); font-size: 13px; }
+
+  /* INFO BOX */
+  .info { background: rgba(88,166,255,0.08); border-right: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px; color: var(--text2); }
+  .warn { background: rgba(255,166,87,0.08); border-right: 3px solid var(--accent5); padding: 14px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px; color: var(--text2); }
+
+  /* GRID */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width:600px){ .grid2 { grid-template-columns: 1fr; } }
+
+  /* LIFECYCLE TABLE */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; direction: ltr; }
+  th { background: var(--bg3); color: var(--accent); padding: 10px 14px; text-align: left; border: 1px solid var(--border); }
+  td { padding: 10px 14px; border: 1px solid var(--border); color: var(--text2); }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+  .tag-blue { background: rgba(88,166,255,0.15); color: var(--accent); }
+  .tag-green { background: rgba(63,185,80,0.15); color: var(--accent2); }
+  .tag-red { background: rgba(247,129,102,0.15); color: var(--accent3); }
+  .tag-purple { background: rgba(210,168,255,0.15); color: var(--accent4); }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start; }
+  .step-num {
+    counter-increment: step;
+    min-width: 32px; height: 32px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    flex-shrink: 0;
+  }
+  .step-content h4 { font-size: 15px; margin-bottom: 6px; }
+  .step-content p { color: var(--text2); font-size: 14px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text2);
+    font-size: 13px;
+  }
+  footer strong { color: var(--accent); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⚛️ React.js — من الصفر للاحتراف</div>
+  <h1>تعلم React بأسلوب عملي</h1>
+  <p>شرح كامل بالعربي والإنجليزي — مع أمثلة حقيقية وأسئلة الـ Interview</p>
+  <br>
+  <div class="author-card">
+    <div class="author-avatar">YE</div>
+    <div>
+      <div class="author-name">Yousef Eldbah</div>
+      <div class="author-title">Full-Stack Developer</div>
+      <a class="author-linkedin" href="https://www.linkedin.com/in/yousef-eldbah" target="_blank">🔗 LinkedIn Profile</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <ul>
+    <li><a href="#what">ما هو React؟</a></li>
+    <li><a href="#install">التثبيت</a></li>
+    <li><a href="#jsx">JSX</a></li>
+    <li><a href="#components">Components</a></li>
+    <li><a href="#state">State</a></li>
+    <li><a href="#props">Props</a></li>
+    <li><a href="#lifecycle">Lifecycle</a></li>
+    <li><a href="#map">Map & Loop</a></li>
+    <li><a href="#parent-child">Parent/Child</a></li>
+    <li><a href="#update-delete">Update & Delete</a></li>
+  </ul>
+</nav>
+
+<div class="main">
+
+<!-- ====== 1. ما هو React ====== -->
+<section class="section" id="what">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div><div class="section-title">ما هو React؟ 🤔</div><div class="section-sub">What is React?</div></div>
+  </div>
+
+  <div class="card">
+    <h4>التعريف البسيط</h4>
+    <p>React هي <strong>JavaScript Library</strong> مش Framework — بتساعدك تبني <strong>واجهات المستخدم (UI)</strong> بطريقة سهلة وسريعة. اتعملت في <strong>Facebook (Meta)</strong> سنة 2013 وهي الأكثر استخداماً في العالم دلوقتي.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>✅ إيه اللي بيميزها؟</h4>
+      <ul>
+        <li>Component-Based — بتبني الصفحة من قطع</li>
+        <li>Virtual DOM — أسرع من DOM العادي</li>
+        <li>Reusable — بتعيد استخدام الكود</li>
+        <li>One-way Data Flow</li>
+        <li>مجتمع ضخم جداً</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🌐 Framework vs Library</h4>
+      <ul>
+        <li><strong>Library (React):</strong> أنت اللي بتتحكم في الـ flow</li>
+        <li><strong>Framework (Angular):</strong> هو اللي بيتحكم فيك</li>
+        <li>React بتركز بس على الـ View (UI)</li>
+        <li>محتاج تضيف libraries تانية للـ Routing والـ State</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>🔄 Virtual DOM إزاي بيشتغل؟</h4>
+    <p>React بتعمل نسخة في الذاكرة من الـ DOM الحقيقي. لما حاجة تتغير، بتقارن النسختين وبتحدث بس الجزء اللي اتغير فعلاً. ده بيخليها أسرع بكتير من التحديث الكامل للصفحة.</p>
+    <pre><span class="c">// بدون React — بيعمل re-render للكل</span>
+<span class="n">document.getElementById('name').innerHTML = 'Ahmed'</span>
+
+<span class="c">// مع React — بيحدث بس اللي اتغير</span>
+<span class="k">setState</span>({ <span class="v">name</span>: <span class="s">'Ahmed'</span> }) <span class="c">// React تتولى الباقي</span></pre>
+  </div>
+
+  <div class="interview-box">
+    <h4>🎯 أسئلة Interview شائعة</h4>
+    <div class="interview-q">
+      <div class="q">Q: What is React and why use it?</div>
+      <div class="a">A: React is a JavaScript library for building reusable UI components. It's fast because of the Virtual DOM and its component-based approach makes code maintainable and scalable.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: ما الفرق بين Library و Framework؟</div>
+      <div class="a">A: Library زي React أنت بتاخد منها وبتتحكم في الـ flow. Framework زي Angular هو اللي بيتحكم وبيديلك structure محدد لازم تلتزم بيه.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: What is Virtual DOM?</div>
+      <div class="a">A: It's a lightweight in-memory copy of the real DOM. React compares (diffs) the virtual DOM with the real DOM and only updates what changed — this makes updates much faster.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 2. التثبيت ====== -->
+<section class="section" id="install">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div><div class="section-title">التثبيت والإعداد 🛠️</div><div class="section-sub">Installation & Setup</div></div>
+  </div>
+
+  <div class="card">
+    <h4>المتطلبات الأساسية</h4>
+    <ul>
+      <li>✅ Node.js مثبت (من nodejs.org)</li>
+      <li>✅ VS Code</li>
+      <li>✅ معرفة HTML, CSS, JavaScript الأساسية</li>
+    </ul>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>إنشاء مشروع React جديد</h4>
+        <pre><span class="c"># الطريقة الحديثة (Vite - أسرع)</span>
+<span class="m">npm create vite@latest</span> my-app <span class="k">--</span> <span class="k">--template</span> react
+<span class="m">cd</span> my-app
+<span class="m">npm install</span>
+<span class="m">npm run dev</span>
+
+<span class="c"># الطريقة الكلاسيكية (Create React App)</span>
+<span class="m">npx create-react-app</span> my-app
+<span class="m">cd</span> my-app
+<span class="m">npm start</span></pre>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>تثبيت Bootstrap زي ما شوفنا في الكود</h4>
+        <pre><span class="m">npm install bootstrap</span>
+<span class="m">npm install @fortawesome/fontawesome-free</span></pre>
+        <p>وبعدين في <code>index.js</code> بتعمل import:</p>
+        <pre><span class="k">import</span> <span class="s">'bootstrap/dist/css/bootstrap.min.css'</span>;
+<span class="k">import</span> <span class="s">'@fortawesome/fontawesome-free/css/all.min.css'</span>;
+<span class="k">import</span> <span class="s">'bootstrap/dist/js/bootstrap.bundle.js'</span>;</pre>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>هيكل المشروع</h4>
+        <pre><span class="n">my-app/
+├── public/
+│   └── index.html        </span><span class="c">← فيها div id="root"</span>
+<span class="n">├── src/
+│   ├── index.js          </span><span class="c">← نقطة البداية</span>
+<span class="n">│   ├── App.js            </span><span class="c">← الـ Component الرئيسي</span>
+<span class="n">│   └── index.css
+└── package.json</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn">
+    ⚠️ <strong>مهم:</strong> الـ <code>index.html</code> فيها <code>&lt;div id="root"&gt;</code> — ده هو المكان اللي React بتحط فيه كل حاجة. في <code>index.js</code> بتشوف <code>ReactDOM.createRoot(document.getElementById('root'))</code>
+  </div>
+
+  <div class="interview-box">
+    <h4>🎯 أسئلة Interview</h4>
+    <div class="interview-q">
+      <div class="q">Q: What is the entry point of a React app?</div>
+      <div class="a">A: The entry point is <code>index.js</code>. It uses ReactDOM.createRoot() to mount the App component into the HTML div with id="root".</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: Vite vs Create React App — إيه الفرق؟</div>
+      <div class="a">A: Vite أسرع بكتير في الـ development server وبيبدأ فوراً. CRA أبطأ لكن أشهر في المشاريع القديمة. الاتنين بيعملوا نفس الشغل في النهاية.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 3. JSX ====== -->
+<section class="section" id="jsx">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div><div class="section-title">JSX — JavaScript + HTML = ❤️</div><div class="section-sub">JSX Syntax</div></div>
+  </div>
+
+  <div class="card">
+    <h4>JSX إيه هي؟</h4>
+    <p>JSX هي <strong>JavaScript XML</strong> — بتخليك تكتب HTML جوه JavaScript. مش HTML حقيقي، React بتحوله لـ JavaScript عادي تحت الكود.</p>
+  </div>
+
+  <pre><span class="c">// JSX — اللي إنت بتكتبه</span>
+<span class="k">const</span> <span class="v">element</span> = <span class="t">&lt;h1&gt;</span><span class="n">hello from the other side</span><span class="t">&lt;/h1&gt;</span>;
+
+<span class="c">// اللي React بتحوله في الواقع</span>
+<span class="k">const</span> <span class="v">element</span> = <span class="n">React.</span><span class="f">createElement</span>(<span class="s">'h1'</span>, <span class="k">null</span>, <span class="s">'hello from the other side'</span>);</pre>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>قواعد JSX المهمة</h4>
+      <ul>
+        <li>لازم يرجع <strong>element واحد</strong> (بتلفهم في <code>&lt;&gt;</code>)</li>
+        <li><code>class</code> بتتكتب <code>className</code></li>
+        <li><code>for</code> بتتكتب <code>htmlFor</code></li>
+        <li>Tags لازم تتقفل <code>&lt;img /&gt;</code></li>
+        <li>JavaScript جوه <code>{ }</code></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>أمثلة JSX</h4>
+      <pre><span class="c">// ✅ صح</span>
+<span class="k">return</span> (
+  <span class="t">&lt;&gt;</span>
+    <span class="t">&lt;h1&gt;</span><span class="n">{this.state.name}</span><span class="t">&lt;/h1&gt;</span>
+    <span class="t">&lt;p&gt;</span><span class="n">Hello</span><span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;/&gt;</span>
+);
+
+<span class="c">// ❌ غلط — عنصرين بدون wrapper</span>
+<span class="k">return</span> <span class="t">&lt;h1&gt;&lt;/h1&gt;&lt;p&gt;&lt;/p&gt;</span>;</pre>
+    </div>
+  </div>
+
+  <pre><span class="c">// استخدام className بدل class (من الصور)</span>
+<span class="t">&lt;h2</span> <span class="v">id</span>=<span class="s">'test'</span> <span class="v">className</span>={<span class="k">this</span>.<span class="v">state</span>.<span class="v">classValue</span>}<span class="t">&gt;</span>
+  hello from parent, {<span class="k">this</span>.<span class="v">state</span>.<span class="v">userName</span>}
+<span class="t">&lt;/h2&gt;</span>
+
+<span class="c">// تعبيرات JavaScript جوه JSX</span>
+<span class="k">const</span> <span class="v">name</span> = <span class="s">'Ahmed'</span>;
+<span class="k">return</span> <span class="t">&lt;h1&gt;</span><span class="n">مرحباً {name}، عمرك {</span><span class="v">2024</span> <span class="n">-</span> <span class="v">2000</span><span class="n">} سنة</span><span class="t">&lt;/h1&gt;</span>;</pre>
+
+  <div class="interview-box">
+    <h4>🎯 أسئلة Interview</h4>
+    <div class="interview-q">
+      <div class="q">Q: What is JSX and why do we use it?</div>
+      <div class="a">A: JSX stands for JavaScript XML. It allows us to write HTML-like syntax inside JavaScript. Babel compiles it to React.createElement() calls. It makes the code more readable and easier to write.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: Why do we use className instead of class in JSX?</div>
+      <div class="a">A: Because <code>class</code> is a reserved keyword in JavaScript. JSX compiles to JavaScript, so to avoid conflict, React uses <code>className</code> instead.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: ليه لازم نرجع element واحد من الـ render؟</div>
+      <div class="a">A: لأن JSX بيتحول لـ React.createElement() وده بيرجع object واحد. لو عايز ترجع أكتر من عنصر، استخدم Fragment <code>&lt;&gt;&lt;/&gt;</code> يلفهم.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 4. Components ====== -->
+<section class="section" id="components">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div><div class="section-title">Components — لبنات React 🧱</div><div class="section-sub">Class & Functional Components</div></div>
+  </div>
+
+  <div class="card">
+    <h4>إيه هو الـ Component؟</h4>
+    <p>الـ Component هو قطعة كود مستقلة بتمثل جزء من الـ UI. زي اللبنة — بتبني الصفحة من لبنات صغيرة، وكل لبنة ممكن تتكرر في أماكن تانية.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Class Component (زي الصور)</h4>
+      <pre><span class="k">import</span> { <span class="n">Component</span> } <span class="k">from</span> <span class="s">'react'</span>;
+
+<span class="k">export default class</span> <span class="f">App</span> <span class="k">extends</span> <span class="n">Component</span> {
+  <span class="v">state</span> = {}
+
+  <span class="f">render</span>() {
+    <span class="k">return</span> (
+      <span class="t">&lt;h1&gt;</span><span class="n">hello from the other side</span><span class="t">&lt;/h1&gt;</span>
+    )
+  }
+}</pre>
+    </div>
+    <div class="card">
+      <h4>Functional Component (الأحدث)</h4>
+      <pre><span class="k">import</span> { useState } <span class="k">from</span> <span class="s">'react'</span>;
+
+<span class="k">function</span> <span class="f">App</span>() {
+  <span class="k">const</span> [<span class="v">name</span>, <span class="v">setName</span>] = <span class="f">useState</span>(<span class="s">''</span>);
+
+  <span class="k">return</span> (
+    <span class="t">&lt;h1&gt;</span><span class="n">Hello {name}</span><span class="t">&lt;/h1&gt;</span>
+  )
+}
+
+<span class="k">export default</span> App;</pre>
+    </div>
+  </div>
+
+  <div class="info">
+    💡 في الشرح ده بنركز على <strong>Class Components</strong> زي ما في الصور. الـ Functional Components مع Hooks هي الطريقة الأحدث لكن المنطق واحد.
+  </div>
+
+  <div class="card">
+    <h4>تنظيم الـ Components في فولدرات</h4>
+    <pre><span class="n">src/
+├── Parent/
+│   └── Parent.jsx
+├── Child/
+│   └── Child.jsx
+└── App.js</span></pre>
+    <p style="color:var(--text2);font-size:14px;margin-top:8px;">كل component في فولدر خاصه — ده best practice بيخلي الكود منظم وسهل تلاقي أي حاجة.</p>
+  </div>
+
+  <div class="interview-box">
+    <h4>🎯 أسئلة Interview</h4>
+    <div class="interview-q">
+      <div class="q">Q: What is the difference between Class and Functional components?</div>
+      <div class="a">A: Class components use lifecycle methods and <code>this.state</code>. Functional components use Hooks (useState, useEffect). Functional components are simpler and the modern recommended approach.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: What must every Class component have?</div>
+      <div class="a">A: It must extend Component and have a <code>render()</code> method that returns JSX.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 5. State ====== -->
+<section class="section" id="state">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div><div class="section-title">State — ذاكرة الـ Component 🧠</div><div class="section-sub">Component State</div></div>
+  </div>
+
+  <div class="card">
+    <h4>State إيه هو؟</h4>
+    <p>الـ State هو البيانات اللي بيحتفظ بيها الـ Component. لما الـ State بيتغير، React بتعمل re-render تلقائياً للـ UI.</p>
+  </div>
+
+  <pre><span class="c">// زي ما شوفنا في الصورة الأولى والتالتة</span>
+<span class="k">class</span> <span class="f">Parent</span> <span class="k">extends</span> <span class="n">Component</span> {
+
+  <span class="v">state</span> = {                          <span class="c">// تعريف الـ State</span>
+    <span class="v">userName</span>: <span class="s">"Nourhan saeed"</span>,    <span class="c">// قيم ابتدائية</span>
+    <span class="v">classValue</span>: <span class="s">'bg-danger'</span>
+  }
+
+  <span class="f">render</span>() {
+    <span class="k">return</span> (
+      <span class="t">&lt;h2</span> <span class="v">className</span>={<span class="k">this</span>.<span class="v">state</span>.<span class="v">classValue</span>}<span class="t">&gt;</span>
+        <span class="n">hello from parent, {</span><span class="k">this</span>.<span class="v">state</span>.<span class="v">userName</span><span class="n">}</span>
+      <span class="t">&lt;/h2&gt;</span>
+    )
+  }
+}</pre>
+
+  <div class="card">
+    <h4>تغيير الـ State — setState()</h4>
+    <pre><span class="c">// ❌ غلط — مش بيعمل re-render</span>
+<span class="k">this</span>.<span class="v">state</span>.<span class="v">userName</span> = <span class="s">"Ahmed"</span>;
+
+<span class="c">// ✅ صح — لازم تستخدم setState</span>
+<span class="k">this</span>.<span class="f">setState</span>({ <span class="v">userName</span>: <span class="s">"Ahmed"</span> });
+
+<span class="c">// setState مع callback (لو محتاج القيمة القديمة)</span>
+<span class="k">this</span>.<span class="f">setState</span>(<span class="v">prevState</span> <span class="k">=&gt;</span> ({
+  <span class="v">count</span>: <span class="v">prevState</span>.<span class="v">count</span> + <span class="n">1</span>
+}));</pre>
+  </div>
+
+  <div class="warn">
+    ⚠️ <strong>مهم جداً:</strong> لازم دايماً تغير الـ State بـ <code>setState()</code> مش بالـ assignment مباشرة. لو غيرته مباشرة، React مش هتعرف وهتكون عامل re-render.
+  </div>
+
+  <div class="interview-box">
+    <h4>🎯 أسئلة Interview</h4>
+    <div class="interview-q">
+      <div class="q">Q: What is State in React?</div>
+      <div class="a">A: State is a built-in object that stores data that belongs to a component. When state changes, React re-renders the component automatically to reflect the new data.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: Why can't we directly modify state?</div>
+      <div class="a">A: Because React won't know that the state changed, so it won't re-render the component. We must use setState() which schedules a re-render.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: ما الفرق بين State و Props؟</div>
+      <div class="a">A: State بيتحكم فيه الـ component نفسه وممكن يتغير. Props بييجي من الـ parent ومش ممكن يتغير من الـ child component.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 6. Props ====== -->
+<section class="section" id="props">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div><div class="section-title">Props — بعت البيانات من Parent لـ Child 📨</div><div class="section-sub">Properties / Props</div></div>
+  </div>
+
+  <div class="card">
+    <h4>Props إيه هي؟</h4>
+    <p>Props هي البيانات اللي بتبعتها من الـ Parent Component للـ Child Component. زي الـ arguments في الـ function.</p>
+  </div>
+
+  <pre><span class="c">// Parent — بيبعت الـ props</span>
+<span class="k">class</span> <span class="f">Parent</span> <span class="k">extends</span> <span class="n">Component</span> {
+  <span class="v">state</span> = { <span class="v">userName</span>: <span class="s">"Nourhan saeed"</span> }
+
+  <span class="f">render</span>() {
+    <span class="k">return</span> (
+      <span class="t">&lt;Child</span> <span class="v">btees</span>={<span class="k">this</span>.<span class="v">state</span>.<span class="v">userName</span>} <span class="t">/&gt;</span>
+    )
+  }
+}
+
+<span class="c">// Child — بياخد الـ props</span>
+<span class="k">class</span> <span class="f">Child</span> <span class="k">extends</span> <span class="n">Component</span> {
+  <span class="f">render</span>() {
+    <span class="n">console.</span><span class="f">log</span>(<span class="k">this</span>.<span class="v">props</span>);  <span class="c">// هتشوف { btees: "Nourhan saeed" }</span>
+    <span class="k">return</span> <span class="t">&lt;h2&gt;</span><span class="n">{</span><span class="k">this</span>.<span class="v">props</span>.<span class="v">btees</span><span class="n">}</span><span class="t">&lt;/h2&gt;</span>
+  }
+}</pre>
+
+  <div class="card">
+    <h4>بعت Object كامل كـ props (من الصور)</h4>
+    <pre><span class="c">// Parent — بيبعت productDetails كاملة</span>
+<span class="t">&lt;Child</span> <span class="v">productDetails</span>={<span class="k">this</span>.<span class="v">state</span>.<span class="v">productList</span>[<span class="n">0</span>]} <span class="t">/&gt;</span>
+
+<span class="c">// Child — بعمل destructure</span>
+<span class="k">let</span> { <span class="v">name</span>, <span class="v">price</span>, <span class="v">category</span> } = <span class="k">this</span>.<span class="v">props</span>.<span class="v">productDetails</span>;
+
+<span class="k">return</span> (
+  <span class="t">&lt;div&gt;</span>
+    <span class="t">&lt;h4&gt;</span><span class="n">ProductName: {name}</span><span class="t">&lt;/h4&gt;</span>
+    <span class="t">&lt;h6&gt;</span><span class="n">ProductPrice: {price}</span><span class="t">&lt;/h6&gt;</span>
+    <span class="t">&lt;h4&gt;</span><span class="n">ProductCategory: {category}</span><span class="t">&lt;/h4&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+)</pre>
+  </div>
+
+  <div class="info">
+    💡 <strong>Destructuring:</strong> النصيحة في الصورة — لو بعتت array of objects، اعمل destructure عشان الكود يبقى أنظف وأقصر.
+  </div>
+
+  <div class="interview-box">
+    <h4>🎯 أسئلة Interview</h4>
+    <div class="interview-q">
+      <div class="q">Q: Are props mutable or immutable?</div>
+      <div class="a">A: Props are immutable (read-only). A child component cannot modify its own props. If you need to change data, use state in the parent and pass it down as props.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: What is props drilling?</div>
+      <div class="a">A: When you need to pass props through multiple levels of components that don't need them, just to reach a deeply nested component. It's a problem solved by Context API or Redux.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 7. Lifecycle ====== -->
+<section class="section" id="lifecycle">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div><div class="section-title">Class Component Lifecycle 🔄</div><div class="section-sub">دورة حياة الـ Component</div></div>
+  </div>
+
+  <div class="card">
+    <h4>الـ Lifecycle إيه معناها؟</h4>
+    <p>كل component بيمر بثلاث مراحل: الولادة (Mounting) — التحديث (Updating) — الموت (Unmounting). وفي كل مرحلة في methods ممكن تستخدمها.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Method</th>
+        <th>المرحلة</th>
+        <th>بتتنادى امتى؟</th>
+        <th>استخدامها</th>
+      </tr>
+      <tr>
+        <td><code>constructor()</code></td>
+        <td><span class="tag tag-blue">Mounting</span></td>
+        <td>أول حاجة — قبل أي حاجة</td>
+        <td>تهيئة الـ State</td>
+      </tr>
+      <tr>
+        <td><code>render()</code></td>
+        <td><span class="tag tag-blue">Mounting</span> / <span class="tag tag-green">Updating</span></td>
+        <td>بتتنادى كل re-render</td>
+        <td>ترجع الـ JSX — <strong>لازم تبقى pure</strong></td>
+      </tr>
+      <tr>
+        <td><code>componentDidMount()</code></td>
+        <td><span class="tag tag-blue">Mounting</span></td>
+        <td>بعد أول render</td>
+        <td>API calls، subscriptions، DOM manipulation</td>
+      </tr>
+      <tr>
+        <td><code>componentDidUpdate()</code></td>
+        <td><span class="tag tag-green">Updating</span></td>
+        <td>بعد كل update</td>
+        <td>API calls بناءً على تغيير الـ props/state</td>
+      </tr>
+      <tr>
+        <td><code>componentWillUnmount()</code></td>
+        <td><span class="tag tag-red">Unmounting</span></td>
+        <td>قبل ما الـ component يتشال</td>
+        <td>تنظيف timers، subscriptions</td>
+      </tr>
+    </table>
+  </div>
+
+  <pre><span class="k">class</span> <span class="f">MyComponent</span> <span class="k">extends</span> <span class="n">Component</span> {
+  <span class="v">state</span> = { <span class="v">data</span>: [] }
+
+  <span class="c">// 1. بتتنادى بعد أول render — مثالي لجلب البيانات من API</span>
+  <span class="f">componentDidMount</span>() {
+    <span class="f">fetch</span>(<span class="s">'https://api.example.com/products'</span>)
+      .<span class="f">then</span>(<span class="v">res</span> <span class="k">=&gt;</span> <span class="v">res</span>.<span class="f">json</span>())
+      .<span class="f">then</span>(<span class="v">data</span> <span class="k">=&gt;</span> <span class="k">this</span>.<span class="f">setState</span>({ <span class="v">data</span> }));
+  }
+
+  <span class="c">// 2. بتتنادى لما حاجة تتغير</span>
+  <span class="f">componentDidUpdate</span>(<span class="v">prevProps</span>, <span class="v">prevState</span>) {
+    <span class="k">if</span> (<span class="k">this</span>.<span class="v">props</span>.<span class="v">id</span> !== <span class="v">prevProps</span>.<span class="v">id</span>) {
+      <span class="c">// جيب data جديدة بناءً على الـ id الجديد</span>
+    }
+  }
+
+  <span class="c">// 3. قبل ما الـ component يتشال</span>
+  <span class="f">componentWillUnmount</span>() {
+    <span class="f">clearInterval</span>(<span class="k">this</span>.<span class="v">timer</span>);
+  }
+
+  <span class="f">render</span>() {
+    <span class="k">return</span> <span class="t">&lt;div&gt;</span><span class="n">{</span><span class="k">this</span>.<span class="v">state</span>.<span class="v">data</span>.<span class="f">length</span><span class="n">} products</span><span class="t">&lt;/div&gt;</span>
+  }
+}</pre>
+
+  <div class="interview-box">
+    <h4>🎯 أسئلة Interview</h4>
+    <div class="interview-q">
+      <div class="q">Q: Where do you make API calls in a Class component?</div>
+      <div class="a">A: In <code>componentDidMount()</code> because at this point the component is mounted in the DOM and we can safely update state which will trigger a re-render to show the data.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: What is the equivalent of componentDidMount in Functional components?</div>
+      <div class="a">A: <code>useEffect(() =&gt; { }, [])</code> — the empty dependency array means it runs only once after the first render, just like componentDidMount.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: Why should render() be pure?</div>
+      <div class="a">A: Because render() can be called multiple times. Side effects (API calls, state changes) inside render would cause infinite loops or unexpected behavior.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 8. Map & Loop ====== -->
+<section class="section" id="map">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div><div class="section-title">Loop على Array — map() 🔁</div><div class="section-sub">Rendering Lists with map()</div></div>
+  </div>
+
+  <div class="card">
+    <h4>ليه map() مش for loop؟</h4>
+    <p>في JSX مش ممكن تستخدم <code>for</code> مباشرة. بتستخدم <code>.map()</code> لأنها بترجع array جديدة — وده اللي React محتاجه عشان يعرض العناصر.</p>
+  </div>
+
+  <pre><span class="c">// من الصور — بدل ما تكتب كل child manually</span>
+<span class="t">&lt;Child</span> <span class="v">productDetails</span>={<span class="k">this</span>.<span class="v">state</span>.<span class="v">productList</span>[<span class="n">0</span>]} <span class="t">/&gt;</span>
+<span class="t">&lt;Child</span> <span class="v">productDetails</span>={<span class="k">this</span>.<span class="v">state</span>.<span class="v">productList</span>[<span class="n">1</span>]} <span class="t">/&gt;</span>
+<span class="t">&lt;Child</span> <span class="v">productDetails</span>={<span class="k">this</span>.<span class="v">state</span>.<span class="v">productList</span>[<span class="n">2</span>]} <span class="t">/&gt;</span>
+
+<span class="c">// ✅ أحسن بكتير — استخدم map()</span>
+{<span class="k">this</span>.<span class="v">state</span>.<span class="v">productList</span>.<span class="f">map</span>((<span class="v">ele</span>, <span class="v">i</span>) <span class="k">=&gt;</span>
+  <span class="t">&lt;Child</span> <span class="v">key</span>={<span class="v">i</span>} <span class="v">productDetails</span>={<span class="v">ele</span>} <span class="t">/&gt;</span>
+)}</pre>
+
+  <div class="card">
+    <h4>مثال كامل مع productList</h4>
+    <pre><span class="k">class</span> <span class="f">Parent</span> <span class="k">extends</span> <span class="n">Component</span> {
+  <span class="v">state</span> = {
+    <span class="v">productList</span>: [
+      { <span class="v">name</span>: <span class="s">"Iphone"</span>, <span class="v">price</span>: <span class="n">1231</span>, <span class="v">category</span>: <span class="s">"TV"</span>, <span class="v">id</span>: <span class="n">22</span> },
+      { <span class="v">name</span>: <span class="s">"HTC"</span>, <span class="v">price</span>: <span class="n">1231</span>, <span class="v">category</span>: <span class="s">"TV"</span>, <span class="v">id</span>: <span class="n">33</span> }
+    ]
+  }
+
+  <span class="f">render</span>() {
+    <span class="k">return</span> (
+      <span class="t">&lt;div</span> <span class="v">className</span>=<span class="s">"container"</span><span class="t">&gt;</span>
+        <span class="t">&lt;div</span> <span class="v">className</span>=<span class="s">"row"</span><span class="t">&gt;</span>
+          {<span class="k">this</span>.<span class="v">state</span>.<span class="v">productList</span>.<span class="f">map</span>((<span class="v">ele</span>, <span class="v">i</span>) <span class="k">=&gt;</span> (
+            <span class="t">&lt;Child</span>
+              <span class="v">key</span>={<span class="v">i</span>}             <span class="c">// مهم جداً!</span>
+              <span class="v">productDetails</span>={<span class="v">ele</span>}
+            <span class="t">/&gt;</span>
+          ))}
+        <span class="t">&lt;/div&gt;</span>
+      <span class="t">&lt;/div&gt;</span>
+    )
+  }
+}</pre>
+  </div>
+
+  <div class="warn">
+    ⚠️ <strong>الـ key مهم جداً!</strong> لازم تحط <code>key</code> على كل عنصر في الـ list. React بتستخدمها عشان تعرف أنهي عنصر اتغير. الأفضل تستخدم ID حقيقي مش الـ index.
+  </div>
+
+  <div class="interview-box">
+    <h4>🎯 أسئلة Interview</h4>
+    <div class="interview-q">
+      <div class="q">Q: Why do we need the key prop in lists?</div>
+      <div class="a">A: React uses keys to identify which items in a list have changed, been added, or removed. Keys help React optimize re-rendering by only updating what changed, not the whole list.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: Is it okay to use array index as key?</div>
+      <div class="a">A: Not recommended if the list can be reordered or filtered, because the index changes. Always prefer unique IDs from your data (like product.id) as keys.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: Why map() and not forEach() in JSX?</div>
+      <div class="a">A: map() returns a new array which JSX can render. forEach() returns undefined, so it won't work in JSX. filter() can also be used to filter before rendering.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 9. Parent Child ====== -->
+<section class="section" id="parent-child">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div><div class="section-title">Parent ↔ Child Communication 🔗</div><div class="section-sub">Sending Data Between Components</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>👇 Parent → Child</h4>
+      <p>عن طريق الـ Props. Parent بيبعت البيانات، Child بياخدها من <code>this.props</code></p>
+    </div>
+    <div class="card">
+      <h4>👆 Child → Parent</h4>
+      <p>Parent بيبعت Function كـ prop. Child بينادي الـ Function دي وبيبعت البيانات كـ argument.</p>
+    </div>
+  </div>
+
+  <pre><span class="c">// Parent — بيبعت function كـ prop</span>
+<span class="k">class</span> <span class="f">Parent</span> <span class="k">extends</span> <span class="n">Component</span> {
+  <span class="v">handleData</span> = (<span class="v">dataFromChild</span>) <span class="k">=&gt;</span> {
+    <span class="n">console.</span><span class="f">log</span>(<span class="s">"جه من الـ Child:"</span>, <span class="v">dataFromChild</span>);
+    <span class="k">this</span>.<span class="f">setState</span>({ <span class="v">received</span>: <span class="v">dataFromChild</span> });
+  }
+
+  <span class="f">render</span>() {
+    <span class="k">return</span> <span class="t">&lt;Child</span> <span class="v">sendData</span>={<span class="k">this</span>.<span class="v">handleData</span>} <span class="t">/&gt;</span>
+  }
+}
+
+<span class="c">// Child — بينادي الـ function من الـ Parent</span>
+<span class="k">class</span> <span class="f">Child</span> <span class="k">extends</span> <span class="n">Component</span> {
+  <span class="f">render</span>() {
+    <span class="k">return</span> (
+      <span class="t">&lt;button</span> <span class="v">onClick</span>={() <span class="k">=&gt;</span> <span class="k">this</span>.<span class="v">props</span>.<span class="f">sendData</span>(<span class="s">"مرحباً من الـ Child"</span>)}<span class="t">&gt;</span>
+        ابعت للـ Parent
+      <span class="t">&lt;/button&gt;</span>
+    )
+  }
+}</pre>
+
+  <div class="card">
+    <h4>Arrow Functions في JSX (من الصور)</h4>
+    <pre><span class="c">// الطريقة الأولى — مش كويسة (بتعمل function جديدة كل render)</span>
+<span class="t">&lt;button</span> <span class="v">onClick</span>={<span class="k">this</span>.<span class="v">props</span>.<span class="v">updateProduct</span>}<span class="t">&gt;</span>Update<span class="t">&lt;/button&gt;</span>
+
+<span class="c">// الطريقة الثانية — أحسن لو محتاج تبعت arguments</span>
+<span class="t">&lt;button</span> <span class="v">onClick</span>={() <span class="k">=&gt;</span> <span class="k">this</span>.<span class="v">props</span>.<span class="f">updateProduct</span>(<span class="v">id</span>)}<span class="t">&gt;</span>Update<span class="t">&lt;/button&gt;</span></pre>
+  </div>
+
+  <div class="interview-box">
+    <h4>🎯 أسئلة Interview</h4>
+    <div class="interview-q">
+      <div class="q">Q: How do you pass data from Child to Parent in React?</div>
+      <div class="a">A: The parent passes a callback function as a prop to the child. The child calls this function with the data as an argument. This is the standard pattern for child-to-parent communication.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: What is the difference between () =&gt; fn() and fn in onClick?</div>
+      <div class="a">A: <code>onClick={fn}</code> passes the function reference — called on click. <code>onClick={() =&gt; fn(id)}</code> wraps it in an arrow function to pass arguments. Without the wrapper, fn(id) would be called immediately on render, not on click.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 10. Update & Delete ====== -->
+<section class="section" id="update-delete">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div><div class="section-title">Update & Delete من Array of Objects 🗑️✏️</div><div class="section-sub">Mutating Arrays in State</div></div>
+  </div>
+
+  <div class="info">
+    💡 <strong>القاعدة الذهبية:</strong> لازم تعمل نسخة جديدة من الـ array — مش تعدل على الأصلية مباشرة. استخدم <code>map()</code> للـ update و <code>filter()</code> للـ delete.
+  </div>
+
+  <div class="card">
+    <h4>Delete — حذف عنصر</h4>
+    <pre><span class="c">// في Parent.jsx</span>
+<span class="v">deleteProduct</span> = (<span class="v">id</span>) <span class="k">=&gt;</span> {
+  <span class="k">let</span> <span class="v">newList</span> = <span class="k">this</span>.<span class="v">state</span>.<span class="v">productList</span>
+    .<span class="f">filter</span>(<span class="v">item</span> <span class="k">=&gt;</span> <span class="v">item</span>.<span class="v">id</span> !== <span class="v">id</span>);  <span class="c">// اشيل اللي id بتاعه مش نفسه</span>
+
+  <span class="k">this</span>.<span class="f">setState</span>({ <span class="v">productList</span>: <span class="v">newList</span> });
+}
+
+<span class="c">// بعت الـ function للـ Child</span>
+<span class="t">&lt;Child</span> <span class="v">productDetails</span>={<span class="v">ele</span>} <span class="v">deleteProduct</span>={<span class="k">this</span>.<span class="v">deleteProduct</span>} <span class="t">/&gt;</span>
+
+<span class="c">// في Child.jsx — زر الحذف</span>
+<span class="t">&lt;button</span> <span class="v">onClick</span>={() <span class="k">=&gt;</span> <span class="k">this</span>.<span class="v">props</span>.<span class="f">deleteProduct</span>(<span class="v">id</span>)}<span class="t">&gt;</span>
+  Delete
+<span class="t">&lt;/button&gt;</span></pre>
+  </div>
+
+  <div class="card">
+    <h4>Update — تحديث عنصر (من الصور)</h4>
+    <pre><span class="c">// في Parent.jsx — updateProduct بياخد id</span>
+<span class="v">updateProduct</span> = (<span class="v">id</span>) <span class="k">=&gt;</span> {
+  <span class="n">console.</span><span class="f">log</span>(<span class="s">"bteee5"</span>, <span class="v">id</span>);  <span class="c">// زي الصورة</span>
+
+  <span class="k">let</span> <span class="v">newList</span> = <span class="k">this</span>.<span class="v">state</span>.<span class="v">productList</span>.<span class="f">map</span>(<span class="v">item</span> <span class="k">=&gt;</span> {
+    <span class="k">if</span> (<span class="v">item</span>.<span class="v">id</span> === <span class="v">id</span>) {
+      <span class="k">return</span> { ...<span class="v">item</span>, <span class="v">name</span>: <span class="s">"Updated Name"</span> }
+    }
+    <span class="k">return</span> <span class="v">item</span>;
+  });
+
+  <span class="k">this</span>.<span class="f">setState</span>({ <span class="v">productList</span>: <span class="v">newList</span> });
+}
+
+<span class="c">// في Child.jsx — زر الـ Update</span>
+<span class="t">&lt;button</span> <span class="v">onClick</span>={() <span class="k">=&gt;</span> <span class="k">this</span>.<span class="v">props</span>.<span class="f">updateProduct</span>(<span class="v">id</span>)}<span class="t">&gt;</span>
+  Update
+<span class="t">&lt;/button&gt;</span></pre>
+  </div>
+
+  <div class="card">
+    <h4>الصورة الكاملة — Parent + Child مع Update/Delete</h4>
+    <pre><span class="c">// ============ Parent.jsx ============</span>
+<span class="k">import</span> { <span class="n">Component</span> } <span class="k">from</span> <span class="s">'react'</span>;
+<span class="k">import</span> <span class="n">Child</span> <span class="k">from</span> <span class="s">'../Child/Child'</span>;
+
+<span class="k">class</span> <span class="f">Parent</span> <span class="k">extends</span> <span class="n">Component</span> {
+  <span class="v">state</span> = {
+    <span class="v">productList</span>: [
+      { <span class="v">name</span>: <span class="s">"Iphone"</span>, <span class="v">price</span>: <span class="n">1231</span>, <span class="v">category</span>: <span class="s">"TV"</span>, <span class="v">id</span>: <span class="n">22</span> },
+      { <span class="v">name</span>: <span class="s">"HTC"</span>, <span class="v">price</span>: <span class="n">1231</span>, <span class="v">category</span>: <span class="s">"TV"</span>, <span class="v">id</span>: <span class="n">33</span> }
+    ]
+  }
+
+  <span class="v">updateProduct</span> = (<span class="v">id</span>) <span class="k">=&gt;</span> {
+    <span class="k">let</span> <span class="v">updated</span> = <span class="k">this</span>.<span class="v">state</span>.<span class="v">productList</span>.<span class="f">map</span>(<span class="v">p</span> <span class="k">=&gt;</span>
+      <span class="v">p</span>.<span class="v">id</span> === <span class="v">id</span> ? { ...<span class="v">p</span>, <span class="v">price</span>: <span class="v">p</span>.<span class="v">price</span> + <span class="n">100</span> } : <span class="v">p</span>
+    );
+    <span class="k">this</span>.<span class="f">setState</span>({ <span class="v">productList</span>: <span class="v">updated</span> });
+  }
+
+  <span class="v">deleteProduct</span> = (<span class="v">id</span>) <span class="k">=&gt;</span> {
+    <span class="k">let</span> <span class="v">filtered</span> = <span class="k">this</span>.<span class="v">state</span>.<span class="v">productList</span>.<span class="f">filter</span>(<span class="v">p</span> <span class="k">=&gt;</span> <span class="v">p</span>.<span class="v">id</span> !== <span class="v">id</span>);
+    <span class="k">this</span>.<span class="f">setState</span>({ <span class="v">productList</span>: <span class="v">filtered</span> });
+  }
+
+  <span class="f">render</span>() {
+    <span class="k">return</span> (
+      <span class="t">&lt;div</span> <span class="v">className</span>=<span class="s">"container"</span><span class="t">&gt;</span>
+        <span class="t">&lt;div</span> <span class="v">className</span>=<span class="s">"row"</span><span class="t">&gt;</span>
+          {<span class="k">this</span>.<span class="v">state</span>.<span class="v">productList</span>.<span class="f">map</span>((<span class="v">ele</span>, <span class="v">i</span>) <span class="k">=&gt;</span> (
+            <span class="t">&lt;Child</span>
+              <span class="v">key</span>={<span class="v">ele</span>.<span class="v">id</span>}
+              <span class="v">productDetails</span>={<span class="v">ele</span>}
+              <span class="v">updateProduct</span>={<span class="k">this</span>.<span class="v">updateProduct</span>}
+              <span class="v">deleteProduct</span>={<span class="k">this</span>.<span class="v">deleteProduct</span>}
+            <span class="t">/&gt;</span>
+          ))}
+        <span class="t">&lt;/div&gt;</span>
+      <span class="t">&lt;/div&gt;</span>
+    )
+  }
+}
+<span class="k">export default</span> Parent;
+
+<span class="c">// ============ Child.jsx ============</span>
+<span class="k">class</span> <span class="f">Child</span> <span class="k">extends</span> <span class="n">Component</span> {
+  <span class="f">render</span>() {
+    <span class="k">let</span> { <span class="v">name</span>, <span class="v">price</span>, <span class="v">category</span>, <span class="v">id</span> } = <span class="k">this</span>.<span class="v">props</span>.<span class="v">productDetails</span>;
+    <span class="k">return</span> (
+      <span class="t">&lt;div</span> <span class="v">className</span>=<span class="s">"col-md-4"</span><span class="t">&gt;</span>
+        <span class="t">&lt;div</span> <span class="v">className</span>=<span class="s">"bg-info p-3"</span><span class="t">&gt;</span>
+          <span class="t">&lt;h4&gt;</span><span class="n">ProductName: {name}</span><span class="t">&lt;/h4&gt;</span>
+          <span class="t">&lt;h6&gt;</span><span class="n">ProductPrice: {price}</span><span class="t">&lt;/h6&gt;</span>
+          <span class="t">&lt;h4&gt;</span><span class="n">ProductCategory: {category}</span><span class="t">&lt;/h4&gt;</span>
+          <span class="t">&lt;button</span> <span class="v">onClick</span>={() <span class="k">=&gt;</span> <span class="k">this</span>.<span class="v">props</span>.<span class="f">updateProduct</span>(<span class="v">id</span>)}<span class="t">&gt;</span>Update<span class="t">&lt;/button&gt;</span>
+          <span class="t">&lt;button</span> <span class="v">onClick</span>={() <span class="k">=&gt;</span> <span class="k">this</span>.<span class="v">props</span>.<span class="f">deleteProduct</span>(<span class="v">id</span>)}<span class="t">&gt;</span>Delete<span class="t">&lt;/button&gt;</span>
+        <span class="t">&lt;/div&gt;</span>
+      <span class="t">&lt;/div&gt;</span>
+    )
+  }
+}
+<span class="k">export default</span> Child;</pre>
+  </div>
+
+  <div class="interview-box">
+    <h4>🎯 أسئلة Interview</h4>
+    <div class="interview-q">
+      <div class="q">Q: Why use filter() for deletion instead of splice()?</div>
+      <div class="a">A: splice() mutates the original array directly, which violates React's immutability principle. filter() returns a new array without modifying the original, then we pass the new array to setState().</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: How do you update an object inside an array in React state?</div>
+      <div class="a">A: Use map() to create a new array. For the matching item, return a new object using spread operator (<code>{...item, field: newValue}</code>). For non-matching items, return them as-is. Then setState with the new array.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: What is the spread operator and why do we use it with state?</div>
+      <div class="a">A: The spread operator (<code>...</code>) creates a shallow copy of an object. We use it to update only specific fields while keeping the rest unchanged: <code>{...item, price: newPrice}</code>.</div>
+    </div>
+    <div class="interview-q">
+      <div class="q">Q: How does a child trigger a state change in the parent?</div>
+      <div class="a">A: The parent defines a function that calls setState, then passes it to the child as a prop. The child calls this function (usually from an event handler like onClick), which triggers the parent's setState and causes a re-render.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY TABLE -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">📋</div>
+    <div><div class="section-title">ملخص سريع — Quick Reference</div></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>المفهوم</th>
+        <th>الاستخدام</th>
+        <th>مثال</th>
+      </tr>
+      <tr><td>State</td><td>بيانات بتتغير داخل الـ component</td><td><code>this.state.name</code></td></tr>
+      <tr><td>setState</td><td>تغيير الـ state وعمل re-render</td><td><code>this.setState({name:'x'})</code></td></tr>
+      <tr><td>Props</td><td>بيانات بتيجي من parent</td><td><code>this.props.productDetails</code></td></tr>
+      <tr><td>map()</td><td>لوب على array في JSX</td><td><code>arr.map(ele => &lt;Child key={i} /&gt;)</code></td></tr>
+      <tr><td>filter()</td><td>حذف عنصر من array</td><td><code>arr.filter(p => p.id !== id)</code></td></tr>
+      <tr><td>Destructuring</td><td>استخراج props من object</td><td><code>let {name,price} = this.props.x</code></td></tr>
+      <tr><td>Arrow Function</td><td>بعت arguments في event</td><td><code>onClick={() => fn(id)}</code></td></tr>
+      <tr><td>componentDidMount</td><td>جلب API بعد أول render</td><td><code>fetch('url').then(...)</code></td></tr>
+    </table>
+  </div>
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with ❤️ by <strong>Yousef Eldbah</strong> — Full-Stack Developer</p>
+  <p style="margin-top:6px;"><a href="https://www.linkedin.com/in/yousef-eldbah" target="_blank">🔗 linkedin.com/in/yousef-eldbah</a></p>
+  <p style="margin-top:10px;color:#444;">⚛️ React Tutorial — Class Components Edition</p>
+</footer>
+
+</body>
+</html>
